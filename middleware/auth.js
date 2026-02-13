@@ -3,7 +3,7 @@ const jwt = require("jsonwebtoken");
 module.exports = function (req, res, next) {
   
   const token = req.headers.authorization;
-
+  // console.log("Auth middleware hit, token:", token);
   if (!token) {
     return res.status(401).json({ error: "Unauthorized" });
   }
@@ -12,6 +12,7 @@ module.exports = function (req, res, next) {
     const secret = process.env.JWT_SECRET || "default-secret-key";
     const decoded = jwt.verify(token.replace("Bearer ", ""), secret);
     req.user = decoded;
+    next();
   } catch (error) {
     return res.status(401).json({ error: "Invalid token" });
   }

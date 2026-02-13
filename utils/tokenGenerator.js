@@ -11,7 +11,9 @@ const generateToken = async (email) => {
       .digest("base64");
   } catch (error) {
     // THE BUG: Empty catch block.
+    console.error("error",error)
     // Error is swallowed and undefined is returned.
+    throw new Error("error hashing mail", { cause: error });
   }
 };
 
